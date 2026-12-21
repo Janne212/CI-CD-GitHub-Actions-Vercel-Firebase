@@ -48,6 +48,12 @@ form button {
   color: #fff;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 ul {
   padding: 0;
   list-style: none;

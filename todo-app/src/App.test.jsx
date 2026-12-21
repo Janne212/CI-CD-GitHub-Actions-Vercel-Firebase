@@ -28,3 +28,25 @@ it('xóa đúng việc được chọn và cập nhật bộ đếm', async () =
   expect(screen.getByText('Nộp báo cáo')).toBeInTheDocument()
   expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
 })
+
+it('lọc theo trạng thái mà không làm đổi bộ đếm', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const input = screen.getByLabelText('Tên công việc')
+  await user.type(input, 'Mua sữa{Enter}')
+  await user.type(input, 'Nộp báo cáo{Enter}')
+  await user.click(screen.getByRole('checkbox', { name: 'Nộp báo cáo' }))
+
+  await user.click(screen.getByRole('button', { name: 'Chưa xong' }))
+  expect(screen.getByText('Mua sữa')).toBeInTheDocument()
+  expect(screen.queryByText('Nộp báo cáo')).not.toBeInTheDocument()
+
+  await user.click(screen.getByRole('button', { name: 'Đã xong' }))
+  expect(screen.queryByText('Mua sữa')).not.toBeInTheDocument()
+  expect(screen.getByText('Nộp báo cáo')).toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Đã xong' })).toHaveAttribute('aria-pressed', 'true')
+
+  await user.click(screen.getByRole('button', { name: 'Tất cả' }))
+  expect(screen.getAllByRole('listitem')).toHaveLength(2)
+})
