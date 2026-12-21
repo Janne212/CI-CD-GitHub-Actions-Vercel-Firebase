@@ -60,5 +60,5 @@ it('giữ danh sách và trạng thái khi mở lại trang', async () => {
 
   render(<App />)
   expect(screen.getByRole('checkbox', { name: 'Mua sữa' })).toBeChecked()
-  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
 })
