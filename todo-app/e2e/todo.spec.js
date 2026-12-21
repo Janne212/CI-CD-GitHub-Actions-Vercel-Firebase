@@ -16,3 +16,8 @@ test('tải lại trang vẫn còn danh sách', async ({ page }) => {
   await page.reload()
   await expect(page.getByRole('checkbox', { name: 'Mua sữa' })).toBeChecked()
 })
+
+test('trang có tiêu đề "Công việc của tôi"', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveTitle('Công việc của tôi')
+})
