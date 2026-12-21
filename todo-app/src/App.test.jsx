@@ -50,3 +50,15 @@ it('lọc theo trạng thái mà không làm đổi bộ đếm', async () => {
   await user.click(screen.getByRole('button', { name: 'Tất cả' }))
   expect(screen.getAllByRole('listitem')).toHaveLength(2)
 })
+
+it('giữ danh sách và trạng thái khi mở lại trang', async () => {
+  const user = userEvent.setup()
+  const { unmount } = render(<App />)
+  await user.type(screen.getByLabelText('Tên công việc'), 'Mua sữa{Enter}')
+  await user.click(screen.getByRole('checkbox', { name: 'Mua sữa' }))
+  unmount()
+
+  render(<App />)
+  expect(screen.getByRole('checkbox', { name: 'Mua sữa' })).toBeChecked()
+  expect(screen.getByText('Còn 0 việc')).toBeInTheDocument()
+})
