@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { it, expect, beforeEach } from 'vitest'
 import App from './App'
@@ -11,5 +11,20 @@ it('thêm việc mới và cập nhật bộ đếm', async () => {
   await user.type(screen.getByLabelText('Tên công việc'), 'Mua sữa')
   await user.click(screen.getByRole('button', { name: 'Thêm' }))
   expect(screen.getByText('Mua sữa')).toBeInTheDocument()
+  expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
+})
+
+it('xóa đúng việc được chọn và cập nhật bộ đếm', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  const input = screen.getByLabelText('Tên công việc')
+  await user.type(input, 'Mua sữa{Enter}')
+  await user.type(input, 'Nộp báo cáo{Enter}')
+
+  const item = screen.getByRole('checkbox', { name: 'Mua sữa' }).closest('li')
+  await user.click(within(item).getByRole('button', { name: 'Xóa' }))
+
+  expect(screen.queryByText('Mua sữa')).not.toBeInTheDocument()
+  expect(screen.getByText('Nộp báo cáo')).toBeInTheDocument()
   expect(screen.getByText('Còn 1 việc')).toBeInTheDocument()
 })

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { countRemaining, createTask, loadTasks, toggleTask } from './lib/todo'
+import { countRemaining, createTask, deleteTask, loadTasks, toggleTask } from './lib/todo'
 
 export default function App() {
   const [tasks, setTasks] = useState(loadTasks)
@@ -26,6 +26,10 @@ export default function App() {
     setTasks(toggleTask(tasks, id))
   }
 
+  function handleDelete(id) {
+    setTasks(deleteTask(tasks, id))
+  }
+
   return (
     <main>
       <h1>Công việc của tôi</h1>
@@ -46,6 +50,9 @@ export default function App() {
               <input type="checkbox" checked={task.done} onChange={() => handleToggle(task.id)} />
               {task.title}
             </label>
+            <button type="button" onClick={() => handleDelete(task.id)}>
+              Xóa
+            </button>
           </li>
         ))}
       </ul>

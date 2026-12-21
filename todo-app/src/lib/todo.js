@@ -9,6 +9,10 @@ export function toggleTask(tasks, id) {
   return tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t))
 }
 
+export function deleteTask(tasks, id) {
+  return tasks.filter((t) => t.id !== id)
+}
+
 export function countRemaining(tasks) {
   return tasks.filter((t) => !t.done).length
 }

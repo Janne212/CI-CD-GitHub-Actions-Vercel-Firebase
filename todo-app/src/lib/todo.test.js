@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createTask } from './todo'
+import { createTask, deleteTask } from './todo'
  
 describe('createTask', () => {
   it('từ chối tên chỉ có khoảng trắng', () => {
@@ -7,5 +7,15 @@ describe('createTask', () => {
   })
   it('chấp nhận tên đúng 100 ký tự', () => {
     expect(createTask('a'.repeat(100)).title).toHaveLength(100)
+  })
+})
+
+describe('deleteTask', () => {
+  it('chỉ xóa việc có id tương ứng', () => {
+    const tasks = [
+      { id: '1', title: 'Mua sữa', done: false },
+      { id: '2', title: 'Mua sữa', done: true },
+    ]
+    expect(deleteTask(tasks, '1')).toEqual([tasks[1]])
   })
 })
